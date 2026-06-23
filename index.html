@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECTEO - Entretien de Sortie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-brand">
+                    <div class="logo-icon">C</div>
+                    <div>
+                        <span class="logo-text">CONNECTEO</span>
+                        <span class="logo-badge">RH</span>
+                    </div>
+                </div>
+                <p class="sidebar-subtitle">Entretien de départ</p>
+            </div>
+
+            <nav class="steps-nav">
+                <div class="step-item active" data-step="1">
+                    <div class="step-circle">
+                        <span class="step-number">1</span>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-label">Informations</span>
+                        <span class="step-desc">Personnelles</span>
+                    </div>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-circle">
+                        <span class="step-number">2</span>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-label">Évaluations</span>
+                        <span class="step-desc">Poste & Culture</span>
+                    </div>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-circle">
+                        <span class="step-number">3</span>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-label">Leadership</span>
+                        <span class="step-desc">& Carrière</span>
+                    </div>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-circle">
+                        <span class="step-number">4</span>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-label">Compétences</span>
+                        <span class="step-desc">& Salaires</span>
+                    </div>
+                </div>
+                <div class="step-item" data-step="5">
+                    <div class="step-circle">
+                        <span class="step-number">5</span>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-label">Finalisation</span>
+                        <span class="step-desc">Commentaires</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-card">
+                    <div class="status-indicator">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span id="statusText">Connexion...</span>
+                    </div>
+                    <span class="status-version">v2.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="form-header">
+                <div class="header-left">
+                    <h1>Formulaire d'Entretien de Sortie</h1>
+                    <span class="header-sub">Vos réponses restent confidentielles</span>
+                </div>
+                <div class="header-right">
+                    <span class="form-badge">#ENT-<span id="randomId">0000</span></span>
+                    <span class="form-date" id="currentDate"></span>
+                </div>
+            </div>
+
+            <form id="exitForm" class="form-container">
+                <!-- ===== STEP 1 - PAS DE GRILLE ===== -->
+                <div class="step-content active" data-step="1">
+                    <div class="step-title">
+                        <div class="step-meta">
+                            <span class="step-badge">Étape 1 / 5</span>
+                            <span class="step-progress">0%</span>
+                        </div>
+                        <h2>Informations personnelles</h2>
+                        <p>Veuillez renseigner vos informations d'identification.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group top-label">
+                            <label>Matricule <span class="required">*</span></label>
+                            <input type="text" id="matricule" placeholder="Insérer votre matricule..." required>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Nom et Prénoms <span class="required">*</span></label>
+                            <input type="text" id="nomPrenoms" placeholder="Insérer votre nom et prénoms..." required>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Poste <span class="required">*</span></label>
+                            <input type="text" id="poste" placeholder="Insérer votre poste..." required>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Direction</label>
+                            <input type="text" id="direction" placeholder="Insérer votre direction...">
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Date d'embauche <span class="required">*</span></label>
+                            <input type="date" id="dateEmbauche" required>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Date de rapport</label>
+                            <input type="date" id="dateRapport">
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Période d'essai</label>
+                            <input type="text" id="periodeEssai" placeholder="3 mois">
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Contrat <span class="required">*</span></label>
+                            <input type="text" id="contrat" placeholder="CDI / CDD" required>
+                        </div>
+                    </div>
+
+                    <div class="guide-card premium">
+                        <div class="guide-header">
+                            <div class="guide-icon-wrapper">
+                                <span class="guide-icon">💡</span>
+                            </div>
+                            <div>
+                                <span class="guide-label">Question guide</span>
+                                <p class="guide-text">Quelle est votre principale raison de départ ? Qu'est-ce qui aurait pu être fait pour vous encourager à rester ?</p>
+                            </div>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Raison de départ <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="raisonDepart" rows="3" placeholder="Décrivez votre raison de départ..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn-next" onclick="goToStep(2)">
+                            Continuer
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 4L16 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== STEP 2 - AVEC GRILLE ===== -->
+                <div class="step-content" data-step="2">
+                    <div class="step-title">
+                        <div class="step-meta">
+                            <span class="step-badge">Étape 2 / 5</span>
+                            <span class="step-progress">25%</span>
+                        </div>
+                        <h2>Évaluations - Poste & Culture</h2>
+                        <p>Évaluez votre expérience au poste et la culture d'entreprise.</p>
+                    </div>
+
+                    <!-- Grille de classement -->
+                    <div class="legend-box premium">
+                        <div class="legend-header">
+                            <span class="legend-icon">📊</span>
+                            <span class="legend-title">Grille de classement</span>
+                        </div>
+                        <div class="legend-grid">
+                            <div class="legend-item">
+                                <span class="legend-badge">1</span>
+                                <span>N'est pas un facteur pris en compte dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">2</span>
+                                <span>Est un facteur mineur dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">3</span>
+                                <span>Est un facteur majeur dans la décision de partir</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insatisfaction -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">📌</span>
+                                <h3>Insatisfaction au poste</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingInsatisfaction" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Quel est votre sentiment de satisfaction par rapport au poste que vous avez occupé ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="insatisfactionPoste" rows="2" placeholder="Décrivez votre insatisfaction..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Culture -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">🏢</span>
+                                <h3>Culture d'entreprise & Environnement</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingCulture" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Quelle est votre appréciation générale de votre environnement de travail chez CONNECTEO ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="cultureEntreprise" rows="2" placeholder="Décrivez la culture d'entreprise..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="goToStep(1)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16 10H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 4L4 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Précédent
+                        </button>
+                        <button type="button" class="btn-next" onclick="goToStep(3)">
+                            Continuer
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 4L16 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== STEP 3 - AVEC GRILLE ===== -->
+                <div class="step-content" data-step="3">
+                    <div class="step-title">
+                        <div class="step-meta">
+                            <span class="step-badge">Étape 3 / 5</span>
+                            <span class="step-progress">50%</span>
+                        </div>
+                        <h2>Leadership & Évolution</h2>
+                        <p>Évaluez le leadership et les opportunités d'évolution.</p>
+                    </div>
+
+                    <!-- Grille de classement -->
+                    <div class="legend-box premium">
+                        <div class="legend-header">
+                            <span class="legend-icon">📊</span>
+                            <span class="legend-title">Grille de classement</span>
+                        </div>
+                        <div class="legend-grid">
+                            <div class="legend-item">
+                                <span class="legend-badge">1</span>
+                                <span>N'est pas un facteur pris en compte dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">2</span>
+                                <span>Est un facteur mineur dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">3</span>
+                                <span>Est un facteur majeur dans la décision de partir</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leadership -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">👔</span>
+                                <h3>Leadership</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingLeadership" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Quel genre de relations aviez-vous avec votre hiérarchie ? Aviez-vous le soutien adéquat ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="leadership" rows="2" placeholder="Évaluez le leadership..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opportunités -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">🚀</span>
+                                <h3>Opportunités d'évolution</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingOpportunites" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Que pensez-vous des opportunités d'évolution chez CONNECTEO ? Et pour votre cas ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="opportunitesCarriere" rows="2" placeholder="Décrivez les opportunités..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Changement -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">🔄</span>
+                                <h3>Changement de carrière</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingChangement" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Votre départ est-il lié à un besoin de changement significatif de carrière ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="changementCarriere" rows="2" placeholder="Décrivez les changements..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="goToStep(2)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16 10H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 4L4 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Précédent
+                        </button>
+                        <button type="button" class="btn-next" onclick="goToStep(4)">
+                            Continuer
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 4L16 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== STEP 4 - AVEC GRILLE ===== -->
+                <div class="step-content" data-step="4">
+                    <div class="step-title">
+                        <div class="step-meta">
+                            <span class="step-badge">Étape 4 / 5</span>
+                            <span class="step-progress">75%</span>
+                        </div>
+                        <h2>Compétences & Salaires</h2>
+                        <p>Évaluez la formation reçue et les avantages salariaux.</p>
+                    </div>
+
+                    <!-- Grille de classement -->
+                    <div class="legend-box premium">
+                        <div class="legend-header">
+                            <span class="legend-icon">📊</span>
+                            <span class="legend-title">Grille de classement</span>
+                        </div>
+                        <div class="legend-grid">
+                            <div class="legend-item">
+                                <span class="legend-badge">1</span>
+                                <span>N'est pas un facteur pris en compte dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">2</span>
+                                <span>Est un facteur mineur dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">3</span>
+                                <span>Est un facteur majeur dans la décision de partir</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formation -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">📚</span>
+                                <h3>Formation & Développement</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingFormation" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">La formation reçue était-elle suffisante pour exécuter votre travail efficacement et développer vos compétences ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="formationCompetences" rows="2" placeholder="Évaluez la formation..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Salaires -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">💰</span>
+                                <h3>Salaires & Avantages</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingSalaires" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Étiez-vous satisfait de votre salaire, des avantages sociaux et autres mesures incitatives ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="salairesAvantages" rows="2" placeholder="Évaluez les salaires et avantages..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Famille -->
+                    <div class="rating-card premium">
+                        <div class="rating-header">
+                            <div class="rating-title">
+                                <span class="rating-icon">👨‍👩‍👦</span>
+                                <h3>Famille & Mode de vie</h3>
+                            </div>
+                            <div class="rating-control">
+                                <label>Rating <span class="required">*</span></label>
+                                <select class="rating-select" id="ratingFamille" required>
+                                    <option value="">Sélectionnez</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                                <div class="rating-slider">
+                                    <span></span>
+                                    <div class="slider-track">
+                                        <div class="slider-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-mini">
+                            <span class="guide-icon">💡</span>
+                            <span class="guide-label">Question guide :</span>
+                            <span class="guide-text">Comment évaluez-vous l'équilibre vie privée/vie professionnelle ?</span>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Votre réponse <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="familleModeVie" rows="2" placeholder="Impact sur la famille et mode de vie..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="goToStep(3)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16 10H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 4L4 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Précédent
+                        </button>
+                        <button type="button" class="btn-next" onclick="goToStep(5)">
+                            Continuer
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 4L16 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== STEP 5 - AVEC GRILLE ===== -->
+                <div class="step-content" data-step="5">
+                    <div class="step-title">
+                        <div class="step-meta">
+                            <span class="step-badge">Étape 5 / 5</span>
+                            <span class="step-progress">100%</span>
+                        </div>
+                        <h2>Finalisation</h2>
+                        <p>Recommandations et commentaires finaux.</p>
+                    </div>
+
+                    <!-- Grille de classement -->
+                    <div class="legend-box premium">
+                        <div class="legend-header">
+                            <span class="legend-icon">📊</span>
+                            <span class="legend-title">Grille de classement</span>
+                        </div>
+                        <div class="legend-grid">
+                            <div class="legend-item">
+                                <span class="legend-badge">1</span>
+                                <span>N'est pas un facteur pris en compte dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">2</span>
+                                <span>Est un facteur mineur dans la décision de partir</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-badge">3</span>
+                                <span>Est un facteur majeur dans la décision de partir</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-card premium">
+                        <div class="guide-header">
+                            <div class="guide-icon-wrapper">
+                                <span class="guide-icon">💡</span>
+                            </div>
+                            <div>
+                                <span class="guide-label">Question guide</span>
+                                <p class="guide-text">Recommanderiez-vous quelqu'un de votre famille ou proches à travailler pour notre organisation ? Pourquoi ?</p>
+                            </div>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Recommandations <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="recommandations" rows="3" placeholder="Vos recommandations..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-card premium">
+                        <div class="guide-header">
+                            <div class="guide-icon-wrapper">
+                                <span class="guide-icon">💡</span>
+                            </div>
+                            <div>
+                                <span class="guide-label">Question guide</span>
+                                <p class="guide-text">Envisagez-vous de revenir un jour ? Quels changements devrions-nous faire pour vous pousser à revenir ?</p>
+                            </div>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Autres commentaires <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="autres" rows="3" placeholder="Autres commentaires..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guide-card premium">
+                        <div class="guide-header">
+                            <div class="guide-icon-wrapper">
+                                <span class="guide-icon">💡</span>
+                            </div>
+                            <div>
+                                <span class="guide-label">Question guide</span>
+                                <p class="guide-text">Y a-t-il d'autres commentaires que vous souhaitez faire concernant notre relation de travail ?</p>
+                            </div>
+                        </div>
+                        <div class="form-group top-label">
+                            <label>Notes et commentaires <span class="required">*</span></label>
+                            <div class="textarea-wrapper">
+                                <textarea id="notesCommentaires" rows="3" placeholder="Notes supplémentaires..." required></textarea>
+                                <span class="char-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn-prev" onclick="goToStep(4)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M16 10H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M8 4L4 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Précédent
+                        </button>
+                        <button type="submit" class="btn-submit-final">
+                            <span class="btn-icon">✓</span>
+                            Soumettre le formulaire
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="responseMessage" class="message"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
