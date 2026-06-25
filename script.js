@@ -372,8 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ==================== Initialisation ====================
-    document.getElementById('randomId').textContent = String(Math.floor(1000 + Math.random() * 9000));
+    
     
     document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fr-FR', {
         day: 'numeric', month: 'long', year: 'numeric'
