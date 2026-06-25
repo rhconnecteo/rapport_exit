@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const statusText = document.getElementById('statusText');
     
     // API URL - REMPLACEZ AVEC VOTRE URL
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx5eCZGF0KbEHhC2tuEDoHqY6GzKasIkGC2prhic5kyaR4EcZrG5RXPv5z8wtXeo_1k/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwG5cX7NwhZL9KF0InSxOnqbp_jnpf3er_LNy_9n2R7Dazoa2c2j4sjbeEwCWDCHd4-/exec';
 
     // ==================== Navigation entre étapes ====================
     window.goToStep = function(step) {
